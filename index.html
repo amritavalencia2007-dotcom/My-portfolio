@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+}
+
+/* Navigation */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(11,17,32,0.95);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+.menu {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Home */
+section {
+    padding: 100px 8%;
+}
+
+.home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.home-content h3 {
+    font-size: 25px;
+}
+
+.home-content h1 {
+    font-size: 50px;
+    margin: 15px 0;
+}
+
+.home-content span {
+    color: #38bdf8;
+}
+
+.home-content p {
+    max-width: 550px;
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 28px;
+    background: #38bdf8;
+    color: #0b1120;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px #38bdf8;
+}
+
+.profile {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 5px solid #38bdf8;
+    object-fit: cover;
+    box-shadow: 0 0 35px #38bdf8;
+}
+
+/* Common headings */
+.heading {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 50px;
+}
+
+.heading span {
+    color: #38bdf8;
+}
+
+/* About */
+.about {
+    background: #111c30;
+    text-align: center;
+}
+
+.about p {
+    max-width: 800px;
+    margin: auto;
+    color: #cbd5e1;
+    line-height: 1.9;
+}
+
+/* Skills */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 20px;
+}
+
+.skill {
+    background: #17243a;
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+    transition: .3s;
+    border: 1px solid #263b55;
+}
+
+.skill:hover {
+    transform: translateY(-8px);
+    border-color: #38bdf8;
+}
+
+.skill h3 {
+    color: #38bdf8;
+}
+
+/* Projects */
+.projects {
+    background: #111c30;
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 25px;
+}
+
+.project {
+    background: #17243a;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.project:hover {
+    transform: translateY(-8px);
+}
+
+.project img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.project-info {
+    padding: 20px;
+}
+
+.project-info h3 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+/* Contact */
+.contact {
+    text-align: center;
+}
+
+.contact form {
+    max-width: 600px;
+    margin: auto;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    background: #17243a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+.contact textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #111c30;
+    color: #cbd5e1;
+}
+
+/* Mobile */
+@media(max-width:768px) {
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 100%;
+        background: #111c30;
+        padding: 20px;
+        text-align: center;
+    }
+
+    nav.active {
+        display: flex;
+        flex-direction: column;
+    }
+
+    nav a {
+        margin: 12px;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 140px;
+    }
+
+    .home-content h1 {
+        font-size: 36px;
+    }
+
+    .profile {
+        width: 220px;
+        height: 220px;
+    }
+
+    .heading {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MyPortfolio.</div>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Home Section -->
+<section class="home" id="home">
+
+    <div class="home-content">
+        <h3>Hello, I'm</h3>
+        <h1>Your Name</h1>
+        <h3>I'm a <span id="typing"></span></h3>
+
+        <p>
+            Welcome to my personal portfolio!
+            I am passionate about technology,
+            creativity and building amazing digital experiences.
+        </p>
+
+        <a href="#contact" class="btn">Hire Me</a>
+        <a href="#projects" class="btn">My Projects</a>
+    </div>
+
+    <img
+      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500"
+      class="profile"
+      alt="Profile photo">
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+    <h2 class="heading">About <span>Me</span></h2>
+
+    <p>
+        I am a creative and motivated individual who loves
+        learning new technologies and developing innovative
+        solutions. My interests include web development,
+        UI/UX design and programming. My goal is to create
+        beautiful and useful digital experiences.
+    </p>
+</section>
+
+<!-- Skills Section -->
+<section id="skills">
+    <h2 class="heading">My <span>Skills</span></h2>
+
+    <div class="skills-container">
+        <div class="skill">
+            <h3>HTML</h3>
+            <p>Web Structure</p>
+        </div>
+
+        <div class="skill">
+            <h3>CSS</h3>
+            <p>Web Designing</p>
+        </div>
+
+        <div class="skill">
+            <h3>JavaScript</h3>
+            <p>Interactive Websites</p>
+        </div>
+
+        <div class="skill">
+            <h3>Python</h3>
+            <p>Programming</p>
+        </div>
+
+        <div class="skill">
+            <h3>UI/UX</h3>
+            <p>Creative Designing</p>
+        </div>
+
+        <div class="skill">
+            <h3>React</h3>
+            <p>Frontend Development</p>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section class="projects" id="projects">
+    <h2 class="heading">My <span>Projects</span></h2>
+
+    <div class="project-container">
+
+        <div class="project">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600"
+                 alt="Web development project">
+            <div class="project-info">
+                <h3>Portfolio Website</h3>
+                <p>A personal portfolio website built using HTML, CSS and JavaScript.</p>
+            </div>
+        </div>
+
+        <div class="project">
+            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600"
+                 alt="Mobile application project">
+            <div class="project-info">
+                <h3>Mobile App</h3>
+                <p>A creative mobile application with a simple and user-friendly interface.</p>
+            </div>
+        </div>
+
+        <div class="project">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600"
+                 alt="Dashboard project">
+            <div class="project-info">
+                <h3>Dashboard Design</h3>
+                <p>A responsive dashboard design for managing and visualizing data.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+    <h2 class="heading">Contact <span>Me</span></h2>
+
+    <form id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="text" placeholder="Subject" required>
+        <textarea placeholder="Your Message" required></textarea>
+
+        <button type="submit" class="btn">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <p>Copyright © 2026 Your Name | All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// Mobile Navigation
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("active");
+}
+
+// Close menu after clicking a link
+document.querySelectorAll("#navbar a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navbar").classList.remove("active");
+    });
+});
+
+// Typing Animation
+const words = [
+    "Web Developer",
+    "Designer",
+    "Programmer",
+    "Freelancer"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const currentWord = words[wordIndex];
+    const typingElement = document.getElementById("typing");
+
+    if (deleting) {
+        charIndex--;
+    } else {
+        charIndex++;
+    }
+
+    typingElement.textContent =
+        currentWord.substring(0, charIndex);
+
+    let speed = deleting ? 60 : 120;
+
+    if (!deleting && charIndex === currentWord.length) {
+        deleting = true;
+        speed = 1000;
+    } else if (deleting && charIndex === 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        speed = 400;
+    }
+
+    setTimeout(typeEffect, speed);
+}
+
+typeEffect();
+
+// Contact Form Demo
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    alert("Thank you! Your message has been submitted.");
+
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
